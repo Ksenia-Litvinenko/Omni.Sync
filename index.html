@@ -14,6 +14,7 @@
             --text-light: #e0e0e0;
         }
 
+        /* Базові налаштування */
         body {
             margin: 0;
             padding: 0;
@@ -32,23 +33,38 @@
             text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);
         }
 
+        /* Адаптивна шапка з головним кристалом */
         header {
-            height: 100vh;
+            min-height: 100vh;
+            width: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            background: linear-gradient(to bottom, rgba(15, 5, 29, 0.7), rgba(15, 5, 29, 0.9)), url('img/main-crystal.jpg');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
+            /* Шлях до фото */
+            background-image: linear-gradient(to bottom, rgba(15, 5, 29, 0.6), rgba(15, 5, 29, 0.9)), url('img/main-crystal.jpg');
+            background-size: cover; /* Заповнює весь екран */
+            background-position: center center; /* Завжди тримає центр фото в центрі екрана */
+            background-repeat: no-repeat;
+            background-attachment: scroll; /* Для кращої роботи на мобільних */
+        }
+
+        /* Для великих екранів можна залишити ефект паралаксу */
+        @media (min-width: 1024px) {
+            header { background-attachment: fixed; }
         }
 
         .hero-title {
-            font-size: 4rem;
-            margin-bottom: 10px;
+            font-size: clamp(2.5rem, 8vw, 5rem); /* Адаптивний розмір шрифту */
+            margin: 0 15px 10px 15px;
             animation: glow 2s ease-in-out infinite alternate;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            padding: 0 20px;
         }
 
         @keyframes glow {
@@ -59,22 +75,23 @@
         .container {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 50px 20px;
+            padding: 40px 15px;
         }
 
         .section {
-            margin-bottom: 80px;
-            padding: 30px;
+            margin-bottom: 60px;
+            padding: clamp(20px, 5vw, 40px);
             background: var(--glass-bg);
             border-radius: 20px;
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
+        /* Гнучка сітка для адаптації мобільних пристроїв */
         .grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
             align-items: center;
         }
 
@@ -82,13 +99,22 @@
             background: rgba(0, 0, 0, 0.4);
             padding: 20px;
             border-left: 4px solid var(--neon-pink);
-            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
         }
 
         .img-box img {
             width: 100%;
+            height: auto;
             border-radius: 15px;
-            box-shadow: 0 0 30px rgba(106, 27, 154, 0.6);
+            box-shadow: 0 0 30px rgba(106, 27, 154, 0.5);
+        }
+
+        .stats-table-wrapper {
+            overflow-x: auto; /* Дозволяє гортати таблицю на дуже вузьких екранах */
         }
 
         .stats-table {
@@ -98,21 +124,24 @@
         }
 
         .stats-table th, .stats-table td {
-            padding: 15px;
+            padding: 12px;
             border-bottom: 1px solid rgba(255, 64, 129, 0.3);
             text-align: left;
         }
 
         .footer {
             text-align: center;
-            padding: 40px;
+            padding: 40px 20px;
             font-size: 0.9rem;
             color: #888;
+            background: rgba(0, 0, 0, 0.3);
         }
 
-        @media (max-width: 768px) {
-            .grid { grid-template-columns: 1fr; }
-            .hero-title { font-size: 2.5rem; }
+        /* Мобільна корекція для таблиці та тексту */
+        @media (max-width: 480px) {
+            .section { padding: 20px 15px; }
+            .hero-title { font-size: 2.2rem; }
+            .stats-table th, .stats-table td { padding: 8px; font-size: 0.9rem; }
         }
     </style>
 </head>
@@ -120,7 +149,7 @@
 
     <header>
         <h1 class="hero-title">Omni-Sync</h1>
-        <p>Наступний крок в еволюції матерії</p>
+        <p class="hero-subtitle">Наступний крок в еволюції матерії: Кристалічна досконалість</p>
     </header>
 
     <div class="container">
@@ -128,43 +157,43 @@
         <section class="section">
             <div class="grid">
                 <div>
-                    <h2>Що таке Omni-Sync?</h2>
-                    <p>Кристал <strong>Omni-Sync</strong> — це не просто мінерал, а інтелектуальна гібридна структура. Він був розроблений для подолання «фізичної стелі» сучасних матеріалів, об’єднуючи в собі фотонні, електронні та квантові властивості в межах однієї решітки.</p>
-                    <p>На відміну від кремнію чи рубіну, Omni-Sync використовує градієнтну структуру ізотопів, що дозволяє керувати потоком частинок без енергетичних втрат.</p>
+                    <h2>Природа майбутнього</h2>
+                    <p>Кристал <strong>Omni-Sync</strong> — це відповідь на виклики сучасного матеріалознавства. Замість того, щоб покладатися на обмежені ресурси природи, ми програмуємо матерію на атомарному рівні.</p>
+                    <p>Це гібридна структура, де кожен шар синхронізований для миттєвої передачі енергії без термічної деградації.</p>
                 </div>
                 <div class="img-box">
-                    <img src="img/ancient-tech.jpg" alt="Omni-Sync Crystal in ancient temple">
+                    <img src="img/ancient-tech.jpg" alt="Omni-Sync Crystal">
                 </div>
             </div>
         </section>
 
         <section class="section">
-            <h2>Технічні Характеристики</h2>
+            <h2>Технічні показники</h2>
             <div class="grid">
-                <div class="img-box">
-                    <img src="img/lab-process.jpg" alt="Omni-Sync Laboratory Testing">
+                <div class="img-box" style="order: 2;">
+                    <img src="img/lab-process.jpg" alt="Лабораторний синтез">
                 </div>
-                <div>
+                <div class="stats-table-wrapper" style="order: 1;">
                     <table class="stats-table">
                         <tr>
-                            <th>Властивість</th>
-                            <th>Показник</th>
+                            <th>Параметр</th>
+                            <th>Omni-Sync</th>
+                            <th>Кремній</th>
                         </tr>
                         <tr>
-                            <td>Теплопровідність</td>
-                            <td>Екстремально висока (без перегріву)</td>
+                            <td>Енергоефективність</td>
+                            <td>98%</td>
+                            <td>45%</td>
                         </tr>
                         <tr>
-                            <td>Пропускна здатність</td>
-                            <td>До 1 Тбіт/с на наноканал</td>
+                            <td>Робоча частота</td>
+                            <td>ТГц діапазон</td>
+                            <td>ГГц діапазон</td>
                         </tr>
                         <tr>
-                            <td>Стійкість</td>
-                            <td>До агресивних середовищ та радіації</td>
-                        </tr>
-                        <tr>
-                            <td>Квантова стабільність</td>
-                            <td>99.9% при кімнатній температурі</td>
+                            <td>Стабільність</td>
+                            <td>Висока</td>
+                            <td>Середня</td>
                         </tr>
                     </table>
                 </div>
@@ -172,37 +201,28 @@
         </section>
 
         <section class="section">
-            <h2 style="text-align: center;">Чому це важливо?</h2>
+            <h2 style="text-align: center;">Ключові переваги</h2>
             <div class="grid">
                 <div class="feature-card">
-                    <h3>Подолання теплового шуму</h3>
-                    <p>Завдяки лазерній корекції дефектів решітки, кристал не нагрівається навіть при екстремальних обчислювальних навантаженнях.</p>
+                    <h3>AI-оптимізація</h3>
+                    <p>Дизайн решітки розрахований квантовими алгоритмами для уникнення дефектів.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>Універсальність спектру</h3>
-                    <p>Можливість одночасної роботи з різними довжинами хвиль, що робить його ідеальним для оптоволоконних систем нового покоління.</p>
+                    <h3>Нульовий опір</h3>
+                    <p>Забезпечує надпровідність при температурах, близьких до кімнатних.</p>
                 </div>
                 <div class="feature-card">
-                    <h3>Стабільність Кубіта</h3>
-                    <p>Використання як стабільного кубіта у квантових комп'ютерах, що вирішує проблему швидкої декогеренції.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Синхронізація частинок</h3>
-                    <p>Синхронізований рух електронів та фотонів забезпечує швидкість передачі даних у 100 разів вищу за існуючі аналоги.</p>
+                    <h3>Квантовий захист</h3>
+                    <p>Вбудована стійкість до зовнішніх електромагнітних шумів.</p>
                 </div>
             </div>
-        </section>
-
-        <section class="section" style="text-align: center;">
-            <h2>Майбутнє вже тут</h2>
-            <p>Omni-Sync — це перехід від використання того, що дає природа, до програмування матерії під конкретні задачі людства. Це фундамент для створення штучного інтелекту нового рівня та міжзоряного зв'язку.</p>
         </section>
 
     </div>
 
     <div class="footer">
-        <p>&copy; 2024 Проєкт "Еволюція Матерії". Виконавець: Ксенія Литвиненко.</p>
-        <p>Запорізький Авіаційний Фаховий коледж ім. О.Г.Івченка</p>
+        <p>&copy; 2024 Проєкт "Omni-Sync". Ксенія Литвиненко.</p>
+        <p>Запорізький Авіаційний Фаховий коледж</p>
     </div>
 
 </body>
